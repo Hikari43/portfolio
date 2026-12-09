@@ -8,7 +8,7 @@ jQuery(function() {
     let isAnimating = false;  // アニメーション中フラグ
     
     // 初期ロード: profile.htmlを読み込み
-    jQuery("#content").load("contents/profile.html");
+    jQuery("#content").load("ver1/contents/profile.html");
     jQuery("#init_content").addClass('active');
     
     // スクロール位置に応じてactiveクラスを更新
