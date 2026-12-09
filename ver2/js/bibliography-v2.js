@@ -14,15 +14,6 @@
     'December',
   ];
 
-  const bibliographyTargets = [
-    ['journal-bib', 'refereed_journal.bib'],
-    ['conference-bib', 'refereed_conference.bib'],
-    ['workshop-bib', 'refereed_workshop.bib'],
-    ['non-refereed-bib', 'non-refereed.bib'],
-    ['awards-bib', 'awards.bib', 'awards'],
-    ['grants-bib', 'grants.bib', 'grants'],
-  ];
-
   function decodeLatex(text) {
     if (!text) return text;
 
@@ -260,10 +251,7 @@
     }).join('');
   }
 
-  async function loadBib(elementId, bibFile, fileType) {
-    const element = document.getElementById(elementId);
-    if (!element) return;
-
+  async function loadBib(element, bibFile, fileType) {
     element.innerHTML = '<p class="bib-loading">Loading...</p>';
 
     try {
@@ -278,8 +266,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    bibliographyTargets.forEach(function (target) {
-      loadBib(target[0], target[1], target[2]);
-    });
+    renderBibliographyGroups(loadBib);
   });
 }());

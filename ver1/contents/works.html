@@ -1,23 +1,7 @@
-<h1>Journal Papers (Refereed)</h1>
-<div id="journal-bib"></div>
-
-<h1>Conference Papers (Refereed)</h1>
-<div id="conference-bib"></div>
-
-<h1>Workshop Papers (Refereed, including non-proceedings)</h1>
-<div id="workshop-bib"></div>
-
-<h1>Non-Refereed Papers</h1>
-<div id="non-refereed-bib"></div>
-
-<h1>Awards</h1>
-<div id="awards-bib"></div>
-
-<h1>Grants</h1>
-<div id="grants-bib"></div>
-
-<h1>Others</h1>
-<div id="others-bib"></div>
+<template id="bibliography-group">
+    <h1></h1>
+    <div></div>
+</template>
 
 <style>
 .bib-entry {
@@ -323,24 +307,18 @@ function parseBib(bibContent) {
 }
 
 // BibTex ファイルを読み込んで整形して表示する関数
-async function loadBib(elementId, bibFile) {
+async function loadBib(element, bibFile) {
     try {
         const response = await fetch(`contents/works/${bibFile}`);
         const bibContent = await response.text();
         const formattedBib = parseBib(bibContent);
-        document.getElementById(elementId).innerHTML = formattedBib;
+        element.innerHTML = formattedBib;
     } catch (error) {
         console.error(`Error loading ${bibFile}:`, error);
-        document.getElementById(elementId).innerHTML = '<p>Error loading bibliography</p>';
+        element.innerHTML = '<p>Error loading bibliography</p>';
     }
 }
 
 // ページロード時に各BibTexファイルを読み込む
-loadBib('journal-bib', 'refereed_journal.bib');
-loadBib('conference-bib', 'refereed_conference.bib');
-loadBib('workshop-bib', 'refereed_workshop.bib');
-loadBib('non-refereed-bib', 'non-refereed.bib');
-loadBib('awards-bib', 'awards.bib');
-loadBib('grants-bib', 'grants.bib');
-loadBib('others-bib', 'others.bib');
+renderBibliographyGroups(loadBib);
 </script>

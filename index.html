@@ -15,6 +15,7 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/use_all.min.css">
     <link rel="stylesheet" href="ver2/css/style-v2.css">
+    <script src="contents/works/categories.js" defer></script>
     <script src="ver2/js/bibliography-v2.js" defer></script>
     <script src="ver2/js/site-v2.js" defer></script>
   </head>
@@ -82,36 +83,12 @@
           <p class="section-label">Works</p>
           <h2 id="works-title">Publications</h2>
 
-          <section class="works-group" aria-labelledby="journal-title">
-            <h3 id="journal-title">Journal Papers (Refereed)</h3>
-            <div id="journal-bib" class="bib-list"></div>
-          </section>
-
-          <section class="works-group" aria-labelledby="conference-title">
-            <h3 id="conference-title">Conference Papers (Refereed)</h3>
-            <div id="conference-bib" class="bib-list"></div>
-          </section>
-
-          <section class="works-group" aria-labelledby="workshop-title">
-            <h3 id="workshop-title">Workshop Papers (Refereed, including non-proceedings)</h3>
-            <div id="workshop-bib" class="bib-list"></div>
-          </section>
-
-          <section class="works-group" aria-labelledby="non-refereed-title">
-            <h3 id="non-refereed-title">Non-Refereed Papers</h3>
-            <div id="non-refereed-bib" class="bib-list"></div>
-          </section>
-
-          <section class="works-group" aria-labelledby="awards-title">
-            <h3 id="awards-title">Awards</h3>
-            <div id="awards-bib" class="bib-list"></div>
-          </section>
-
-          <section class="works-group" aria-labelledby="grants-title">
-            <h3 id="grants-title">Grants</h3>
-            <div id="grants-bib" class="bib-list"></div>
-          </section>
-
+          <template id="bibliography-group">
+            <section class="works-group">
+              <h3></h3>
+              <div class="bib-list"></div>
+            </section>
+          </template>
         </section>
       </main>
 
