@@ -203,9 +203,9 @@
       const awarded = extractBibField(entry, 'awarded') ||
         [extractBibField(entry, 'month'), extractBibField(entry, 'year')].filter(Boolean).join(' ');
       const url = extractBibField(entry, 'url');
-      const label = isUrl(url) ? '<a href="' + escapeHtml(url) + '">' + escapeHtml(title) + '</a>' : escapeHtml(title);
+      const link = isUrl(url) ? ' <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">URL</a>' : '';
       return '<article class="recognition-entry"><span class="date">' + escapeHtml(awarded) +
-        '</span><div><h3>' + label + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + '</p></div></article>';
+        '</span><div><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + link + '</p></div></article>';
     }
     const authors = formatAuthors(author, cvLayout);
 
