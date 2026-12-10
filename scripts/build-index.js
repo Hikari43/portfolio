@@ -1,0 +1,48 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+const categories = require('../contents/works/categories.js');
+const { renderEntries, escapeHtml } = require('../contents/works/bibliography.js');
+
+const root = path.resolve(__dirname, '..');
+const indexPath = path.join(root, 'index.html');
+const original = fs.readFileSync(indexPath, 'utf8');
+const newline = original.includes('\r\n') ? '\r\n' : '\n';
+let html = original;
+
+const groups = { publications: [], recognition: [], misc: [] };
+for (const { id, title, cvTitle, file, panel = 'publications' } of categories) {
+  const bib = fs.readFileSync(path.join(root, 'contents/works', file), 'utf8');
+  const entries = renderEntries(bib, id, true);
+  groups[panel].push(
+    `<section class="works-group" aria-labelledby="${id}-title">`,
+    `  <h2 id="${id}-title">${escapeHtml(cvTitle || title)}</h2>`,
+    `  <div id="${id}-bib" class="bib-list">`,
+    ...entries.map(entry => '    ' + entry),
+    '  </div>',
+    '</section>',
+  );
+}
+
+for (const [panel, lines] of Object.entries(groups)) {
+  const begin = `<!-- BEGIN generated:${panel} -->`;
+  const end = `<!-- END generated:${panel} -->`;
+  const start = html.indexOf(begin);
+  const stop = html.indexOf(end);
+  if (start < 0 || stop <= start || html.lastIndexOf(begin) !== start || html.lastIndexOf(end) !== stop) {
+    throw new Error(`Missing, duplicated or misplaced generation markers for ${panel}`);
+  }
+  const indent = html.slice(html.lastIndexOf('\n', start) + 1, start);
+  html = html.slice(0, start + begin.length) + newline +
+    lines.map(line => indent + line).join(newline) + newline + indent + html.slice(stop);
+}
+
+if (html !== original) {
+  const temp = indexPath + '.' + randomUUID() + '.tmp';
+  try {
+    fs.writeFileSync(temp, html, { flag: 'wx', mode: fs.statSync(indexPath).mode });
+    fs.renameSync(temp, indexPath);
+  } finally {
+    fs.rmSync(temp, { force: true });
+  }
+}

@@ -1,5 +1,4 @@
 (function () {
-  const cvLayout = document.body.dataset.version === '3';
   const monthOrder = [
     'January',
     'February',
@@ -146,7 +145,7 @@
     return '<span class="bib-badge">' + escapeHtml(note.trim()) + '</span>';
   }
 
-  function formatAuthors(author) {
+  function formatAuthors(author, cvLayout) {
     if (!author) return '';
 
     const authors = author.split(/\s+and\s+/i).map(function (rawName) {
@@ -196,7 +195,7 @@
     return parts.join(' ');
   }
 
-  function formatBibEntry(entry, fileType) {
+  function formatBibEntry(entry, fileType, cvLayout) {
     const title = decodeLatex(extractBibField(entry, 'title'));
     const author = extractBibField(entry, 'author');
     const venue = formatVenue(entry, fileType);
@@ -208,7 +207,7 @@
       return '<article class="recognition-entry"><span class="date">' + escapeHtml(awarded) +
         '</span><div><h3>' + label + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + '</p></div></article>';
     }
-    const authors = formatAuthors(author);
+    const authors = formatAuthors(author, cvLayout);
 
     return [
       '<article class="bib-entry">',
@@ -219,7 +218,7 @@
     ].join('');
   }
 
-  function parseBib(bibContent, fileType) {
+  function renderEntries(bibContent, fileType, cvLayout) {
     const entries = [];
     const entryRegex = /@\w+\{[^@]+(?=@|\s*$)/gs;
     let match;
@@ -257,8 +256,13 @@
     });
 
     return entries.map(function (entry) {
-      return formatBibEntry(entry.text, fileType);
-    }).join('');
+      return formatBibEntry(entry.text, fileType, cvLayout);
+    });
+  }
+
+  if (typeof module !== 'undefined') {
+    module.exports = { renderEntries, escapeHtml };
+    return;
   }
 
   async function loadBib(element, bibFile, fileType) {
@@ -268,7 +272,7 @@
       const response = await fetch('contents/works/' + bibFile);
       if (!response.ok) throw new Error(response.status + ' ' + response.statusText);
       const bibContent = await response.text();
-      element.innerHTML = parseBib(bibContent, fileType || 'default');
+      element.innerHTML = renderEntries(bibContent, fileType, document.body.dataset.version === '3').join('');
     } catch (error) {
       element.innerHTML = '<p class="bib-error">Could not load bibliography.</p>';
       console.error('Error loading ' + bibFile + ':', error);

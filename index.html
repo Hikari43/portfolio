@@ -12,8 +12,6 @@
   <link rel="stylesheet" href="css/use_all.min.css">
   <link rel="stylesheet" href="ver2/css/style-v2.css">
   <link rel="stylesheet" href="ver3/css/site.css">
-  <script defer src="contents/works/categories.js"></script>
-  <script defer src="contents/works/bibliography.js"></script>
   <script defer src="ver3/js/tabs.js"></script>
 </head>
 <body data-version="3">
@@ -25,7 +23,6 @@
         <div class="tabs" role="tablist" aria-label="Portfolio sections">
           <a role="tab" id="tab-bio" aria-controls="bio" href="#bio">Bio</a>
           <a role="tab" id="tab-background" aria-controls="background" href="#background">Background</a>
-          <a role="tab" id="tab-research" aria-controls="research" href="#research">Research</a>
           <a role="tab" id="tab-publications" aria-controls="publications" href="#publications">Publications</a>
           <a role="tab" id="tab-misc" aria-controls="misc" href="#misc">Misc</a>
         </div>
@@ -36,13 +33,11 @@
       <section id="bio" role="tabpanel" aria-labelledby="tab-bio" tabindex="0">
         <div class="bio-grid">
           <div class="bio-heading">
-            <p class="section-label">Ph.D. student · Institute of Science Tokyo</p>
             <h1>Hikari Otsuka</h1>
           </div>
           <img class="portrait" src="ver3/images/hikari-otsuka.jpg" alt="Hikari Otsuka" width="361" height="481">
           <div class="bio-copy">
-            <p class="lead">I study how to make neural networks smaller and more efficient, and what theory tells us about the limits of these methods.</p>
-            <p>I am a second-year Ph.D. student in the <a href="http://www.artic.iir.titech.ac.jp/wp/en/">Motomura–Fujiki Lab (ArtIC)</a> at Institute of Science Tokyo. My research spans strong lottery tickets, random feature approximations for attention, and learning algorithms for resource-constrained hardware.</p>
+            <p>I am a second-year Ph.D. student in the <a href="http://www.artic.iir.titech.ac.jp/wp/en/">Motomura–Fujiki Lab (ArtIC)</a> at Institute of Science Tokyo (formerly Tokyo Institute of Technology). My research interests include the theoretical foundations of efficient deep learning and neural network compression.</p>
             <div class="contacts">
               <a href="mailto:otsuka.hikari@artic.iir.isct.ac.jp"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
               <a href="https://scholar.google.co.jp/citations?user=M983erwAAAAJ"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a>
@@ -51,53 +46,179 @@
           </div>
         </div>
         <section class="news"><h2>News</h2><!-- Add dated news items here. --></section>
+
+        <section id="research" aria-labelledby="research-title">
+          <h2 id="research-title">Selected Research Projects</h2>
+          <article class="project">
+            <h3>Theoretical Analysis of the Limitations of Attention Linearization via Random Features (RFs)</h3>
+            <p>We proved that the worst-case approximation error of any unbiased RF construction for the exponential kernel grows exponentially with the input norm, revealing fundamental limitations of RF-based training-free attention linearization.</p>
+            <p class="credit">Accepted at AAAI 2027 (Top-tier AI conference, 13.2% acceptance rate) (First Author).</p>
+          </article>
+          <article class="project">
+            <h3>Theoretical Extensions of the Strong Lottery Ticket Hypothesis (SLTH)</h3>
+            <p>We proved that the SLTH holds for a modern neural network architecture, the Transformer, under certain assumptions.</p>
+            <p class="credit">Accepted at AAAI 2026 (Top-tier AI conference, 17.6% acceptance rate) (First Author).</p>
+            <p>We extended the SLTH to partially frozen random networks, enabling further model compression for specialized AI accelerators.</p>
+            <p class="credit">Published in TMLR 2025 (Leading ML journal) (First Author).</p>
+          </article>
+          <article class="project">
+            <h3>Algorithm Design for Hardware-Efficient Deep Learning</h3>
+            <p>We developed a quantization-aware training method for reasoning LLMs, mitigating the degradation of reasoning capabilities under ultra-low-bit weight quantization.</p>
+            <p class="credit">Accepted at ICLR 2026 (Top-tier ML conference, 27.4% acceptance rate) (Co-first Author).</p>
+            <p>We developed a task-adaptive sparse update algorithm for efficient on-device continual learning without model expansion.</p>
+            <p class="credit">Accepted at ICIP 2026 (IEEE flagship conference on image processing) (Co-first Author).</p>
+          </article>
+        </section>
       </section>
 
       <section id="background" role="tabpanel" aria-labelledby="tab-background" tabindex="0">
         <h1>Background</h1>
         <h2>Education</h2>
-        <ol class="timeline">
-          <li><span class="date">Apr 2025 – Present</span><div><h3>Ph.D. student, Institute of Science Tokyo</h3><p>Department of Information and Communications Engineering. Supervisor: Prof. Motomura (IEEE Fellow).</p></div></li>
-          <li><span class="date">Apr 2023 – Mar 2025</span><div><h3>Master’s, Institute of Science Tokyo</h3><p>Department of Information and Communications Engineering. Ranked first among the department’s master’s students. Supervisor: Prof. Motomura (IEEE Fellow).</p></div></li>
-          <li><span class="date">Apr 2019 – Mar 2023</span><div><h3>Bachelor’s, Tokyo Institute of Technology</h3><p>Department of Information and Communications Engineering. Supervisors: Prof. Motomura (IEEE Fellow) and Prof. Yu.</p></div></li>
+        <ol class="timeline education">
+          <li>
+            <span class="date">Apr 2025 – Present</span>
+            <div>
+              <h3>Institute of Science Tokyo</h3>
+              <p>Ph.D. student, Department of Information and Communications Engineering</p>
+              <p>Supervisor: Prof. Motomura (IEEE Fellow)</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">Apr 2023 – Mar 2025</span>
+            <div>
+              <h3>Institute of Science Tokyo</h3>
+              <p>Master’s, Department of Information and Communications Engineering</p>
+              <p><em>Ranked first among the department’s master’s students</em></p>
+              <p>Supervisor: Prof. Motomura (IEEE Fellow)</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">Apr 2019 – Mar 2023</span>
+            <div>
+              <h3>Tokyo Institute of Technology</h3>
+              <p>Bachelor’s, Department of Information and Communications Engineering</p>
+              <p>Supervisors: Prof. Motomura (IEEE Fellow) and Prof. Yu</p>
+            </div>
+          </li>
         </ol>
         <h2>Research Experience</h2>
         <ol class="timeline">
-          <li><span class="date">Apr 2023 – Present</span><div><h3>Research Assistant, Institute of Science Tokyo</h3><p>Motomura–Fujiki Lab (ArtIC). Leading research in a joint project with NTT R&amp;D.</p></div></li>
-          <li><span class="date">Aug – Sep 2026</span><div><h3>Research Intern, NTT R&amp;D (NTT, Inc.)</h3></div></li>
-          <li><span class="date">Aug – Sep 2023</span><div><h3>Research Intern, NTT R&amp;D (NTT, Inc.)</h3></div></li>
-          <li><span class="date">Apr 2022 – Mar 2023</span><div><h3>Research Assistant, Tokyo Institute of Technology</h3><p>Motomura–Yu Lab (ArtIC).</p></div></li>
+          <li>
+            <span class="date">Apr 2023 – Present</span>
+            <div>
+              <h3>Institute of Science Tokyo</h3>
+              <p>Research Assistant, Motomura–Fujiki Lab (ArtIC)</p>
+              <p>Leading research in a joint project with NTT R&amp;D</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">Aug – Sep 2026</span>
+            <div>
+              <h3>NTT R&amp;D (NTT, Inc.)</h3>
+              <p>Research Intern</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">Aug – Sep 2023</span>
+            <div>
+              <h3>NTT R&amp;D (NTT, Inc.)</h3>
+              <p>Research Intern</p>
+            </div>
+          </li>
+          <li>
+            <span class="date">Apr 2022 – Mar 2023</span>
+            <div>
+              <h3>Tokyo Institute of Technology</h3>
+              <p>Research Assistant, Motomura–Yu Lab (ArtIC)</p>
+            </div>
+          </li>
         </ol>
         <h2>Awards &amp; Fellowships</h2>
-        <div id="recognition-groups"></div>
-      </section>
-
-      <section id="research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
-        <h1>Selected Research Projects</h1>
-        <article class="project">
-          <h2>Limits of attention linearization via random features</h2>
-          <p>I proved that, for any unbiased random feature construction for the exponential kernel, the worst-case approximation error grows exponentially with the input norm. This limits how accurately random features can approximate attention without training.</p>
-          <p class="credit">AAAI 2027 · Co-first author</p>
-        </article>
-        <article class="project">
-          <h2>The strong lottery ticket hypothesis</h2>
-          <p>Can a randomly initialized network contain an accurate subnetwork before any weights are trained? I showed that the strong lottery ticket hypothesis extends to Transformer attention under specific assumptions. I also studied partially frozen random networks, which allow further compression for specialized AI accelerators.</p>
-          <p class="credit">AAAI 2026 · First author &nbsp; / &nbsp; TMLR 2025 · Co-first author</p>
-        </article>
-        <article class="project">
-          <h2>Algorithms for hardware-efficient deep learning</h2>
-          <p>I developed a quantization-aware training method that helps reasoning language models retain their capabilities with ultra-low-bit weights. For on-device continual learning, I developed task-adaptive sparse updates that let models learn new tasks without expanding the network.</p>
-          <p class="credit">ICLR 2026 and ICIP 2026 · Co-first author</p>
-        </article>
+        <div id="recognition-groups">
+          <!-- BEGIN generated:recognition -->
+          <section class="works-group" aria-labelledby="awards-title">
+            <h2 id="awards-title">Awards</h2>
+            <div id="awards-bib" class="bib-list">
+              <article class="recognition-entry"><span class="date">June 2025</span><div><h3>JASSO Type I Scholarship Repayment Exemption (Full)</h3><p>Japan Student Services Organization (JASSO)</p></div></article>
+              <article class="recognition-entry"><span class="date">March 2025</span><div><h3><a href="https://educ.titech.ac.jp/ict/news/2025_10/068341.html">Outstanding Student Award (Master’s Program)</a></h3><p>Institute of Science Tokyo</p></div></article>
+              <article class="recognition-entry"><span class="date">May 2024</span><div><h3><a href="https://www.ieice.org/iss/prmu/jpn/award_list.html">PRMU Research Encouragement Award (FY2023)</a></h3><p>IEICE Technical Committee on Pattern Recognition and Media Understanding (PRMU)</p></div></article>
+              <article class="recognition-entry"><span class="date">November 2023</span><div><h3><a href="https://educ.titech.ac.jp/ict/news/2024_01/065392.html">Outstanding Research Plan Presentation Award (Master’s Program)</a></h3><p>Tokyo Institute of Technology</p></div></article>
+            </div>
+          </section>
+          <section class="works-group" aria-labelledby="grants-title">
+            <h2 id="grants-title">Fellowships</h2>
+            <div id="grants-bib" class="bib-list">
+              <article class="recognition-entry"><span class="date">September 2024</span><div><h3>JSPS DC1 Research Fellowship</h3><p>Japan Society for the Promotion of Science (JSPS)</p></div></article>
+              <article class="recognition-entry"><span class="date">June 2024</span><div><h3>Tokyo Tech SPRING (awarded but declined due to conflict with DC1)</h3><p>Tokyo Institute of Technology</p></div></article>
+            </div>
+          </section>
+          <!-- END generated:recognition -->
+        </div>
       </section>
 
       <section id="publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="0">
         <h1>Publications</h1>
         <p class="credit">† Equal contribution</p>
-        <div id="publications-groups"></div>
-        <template id="bibliography-group">
-          <section class="works-group"><h2></h2><div class="bib-list"></div></section>
-        </template>
+        <div id="publications-groups">
+          <!-- BEGIN generated:publications -->
+          <section class="works-group" aria-labelledby="journal-title">
+            <h2 id="journal-title">International Journal Articles</h2>
+            <div id="journal-bib" class="bib-list">
+              <article class="bib-entry"><h3 class="bib-title">Memory-Efficient and Trustworthy Neural Networks via Random Seed-Based Design</h3><p class="bib-authors">Hiroaki Ito, <span class="bib-me">Hikari Otsuka</span>, Ryota Yasudo, Zhiqiang Que, Jose G. F. Coutinho, Daichi Fujiki, Masato Motomura, Ce Guo, and Wayne Luk</p><div class="bib-meta"><span>IEEE Access, pp.19424-19439, 2026</span> <a href="https://ieeexplore.ieee.org/document/11368859/" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">TicketLLM: Next-Generation Sparse and Low-bit Transformers with Supermask-based Method</h3><p class="bib-authors">Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>Transactions on Machine Learning Research (TMLR), 2025</span> <a href="https://openreview.net/forum?id=sE69HKykQw" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">WhiteDwarf: A Holistic Co-Design Approach to Ultra-Compact Neural Inference Acceleration</h3><p class="bib-authors">Ángel López García-Arias, Yasuyuki Okoshi, Jaehoon Yu, Junnosuke Suzuki, <span class="bib-me">Hikari Otsuka</span>, Kazushi Kawamura, Thiem Van Chu, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>IEEE Access, pp.86509-86527, 2025</span> <a href="https://ieeexplore.ieee.org/document/11000117/" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Uncovering Strong Lottery Tickets in Graph Transformers: A Path to Memory Efficient and Robust Graph Learning</h3><p class="bib-authors">Hiroaki Ito, Jiale Yan, <span class="bib-me">Hikari Otsuka</span>, Kazushi Kawamura, Masato Motomura, Thiem Van Chu, and Daichi Fujiki</p><div class="bib-meta"><span>Transactions on Machine Learning Research (TMLR), 2025</span> <a href="https://openreview.net/forum?id=B1q9po4LPl" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Partially Frozen Random Networks Contain Compact Strong Lottery Tickets</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Daiki Chijiwa<sup>†</sup>, Ángel López García-Arias<sup>†</sup>, Yasuyuki Okoshi, Kazushi Kawamura, Thiem Van Chu, Daichi Fujiki, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><span>Transactions on Machine Learning Research (TMLR), 2025</span> <a href="https://openreview.net/forum?id=xpnPYfufhz" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Restricted Random Pruning at Initialization for High Compression Range</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Ángel López García-Arias, Kazushi Kawamura, Thiem Van Chu, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>Transactions on Machine Learning Research (TMLR), 2024</span> <a href="https://openreview.net/forum?id=yf4ciZcgrg" target="_blank" rel="noopener">URL</a></div></article>
+            </div>
+          </section>
+          <section class="works-group" aria-labelledby="conference-title">
+            <h2 id="conference-title">International Conference Papers (Peer-reviewed)</h2>
+            <div id="conference-bib" class="bib-list">
+              <article class="bib-entry"><h3 class="bib-title">Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Daiki Chijiwa<sup>†</sup>, Daichi Fujiki, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><span>Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">A 281–486TOPS/W 22nm Weight-Memory-Free Hardwired Projection Fabric for LLM with 87.8% MAC-Operation Reduction</h3><p class="bib-authors">Mao Iwata<sup>†</sup>, Yuta Nagahara, Atsushi Hori, Y. Inoue, <span class="bib-me">Hikari Otsuka</span>, Y. Yamakawa, Yasuyuki Okoshi, Takuma Ishibashi, Daichi Fujiki, Tatsuya Kaneko, Kota Ando, and Masato Motomura<sup>†</sup></p><div class="bib-meta"><span>IEEE International Solid-State Circuits Conference (ISSCC), 2027</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Task-Adaptive Sparse Update for Efficient Continual Learning</h3><p class="bib-authors">Takuma Ishibashi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Junnosuke Suzuki, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>2026 IEEE International Conference on Image Processing (ICIP), 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">The Trichromatic Strong Lottery Ticket Hypothesis: A Unifying View of Supermask-Based Learning</h3><p class="bib-authors">Ángel López García-Arias, Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa, Yasuhiro Fujiwara, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><span>International Joint Conference on Neural Networks (IJCNN), 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Towards Quantization-Aware Training for Ultra-Low-Bit Reasoning LLMs</h3><p class="bib-authors">Yasuyuki Okoshi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>The Fourteenth International Conference on Learning Representations (ICLR), 2026</span> <a href="https://openreview.net/forum?id=Azsd2qyK6C" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">22nm Continual Learning Accelerator for Autonomous Systems with 69.2TOPS/W Dynamic-Sparse-Weight-Update and Dual-Mode Vector-Scaled-INT4 Processing</h3><p class="bib-authors">Junnosuke Suzuki<sup>†</sup>, Takuma Ishibashi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Kota Ando, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>IEEE Custom Integrated Circuits Conference (CICC) 2026, 2026</span> <span class="bib-badge">Best Paper Candidate</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">The Strong Lottery Ticket Hypothesis for Multi-Head Attention Mechanisms</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><span>The Fortieth AAAI Conference on Artificial Intelligence (AAAI), 2026</span> <a href="https://arxiv.org/abs/2511.04217" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Exploiting N:M Sparsity in Quantized-Folded ResNets: Signed Multicoat Supermasks and Iterative Pruning-Quantization</h3><p class="bib-authors">Akihiro Shioda, Ángel López García-Arias, <span class="bib-me">Hikari Otsuka</span>, Yuki Ichikawa, Yasuyuki Okoshi, Kazushi Kawamura, Thiem Van Chu, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>2024 Twelfth International Symposium on Computing and Networking (CANDAR), pp.224-230, 2024</span> <a href="https://ieeexplore.ieee.org/document/10818255" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">WhiteDwarf: 12.24 TFLOPS/W 40 nm Versatile Neural Inference Engine for Ultra-Compact Execution of CNNs and MLPs Through Triple Unstructured Sparsity Exploitation and Triple Model Compression</h3><p class="bib-authors">Yasuyuki Okoshi, Ángel López García-Arias, Jaehoon Yu, Junnnosuke Suzuki, <span class="bib-me">Hikari Otsuka</span>, Thiem Van Chu, Kazushi Kawamura, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>2024 IEEE Asian Solid-State Circuits Conference (A-SSCC), pp.1-3, 2024</span> <a href="https://ieeexplore.ieee.org/document/10849314" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Multicoated and Folded Graph Neural Networks With Strong Lottery Tickets</h3><p class="bib-authors">Jiale Yan, Hiroaki Ito, Ángel López García-Arias, Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Kazushi Kawamura, Thiem Van Chu, and Masato Motomura</p><div class="bib-meta"><span>Proceedings of the Second Learning on Graphs Conference (LoG), pp.11:1-11:18, 2024</span> <a href="https://proceedings.mlr.press/v231/yan24a.html" target="_blank" rel="noopener">URL</a></div></article>
+            </div>
+          </section>
+          <section class="works-group" aria-labelledby="workshop-title">
+            <h2 id="workshop-title">International Workshop Papers (Peer-reviewed)</h2>
+            <div id="workshop-bib" class="bib-list">
+              <article class="bib-entry"><h3 class="bib-title">Empirical Analysis of Layer Redundancy in Diffusion Language Models</h3><p class="bib-authors">Yuto Karashima, Hiroaki Ito, <span class="bib-me">Hikari Otsuka</span>, Guanxi Lu, Tatsuya Kaneko, Masato Motomura, and Daichi Fujiki</p><div class="bib-meta"><span>AdaptFM: Resource-Adaptive Foundation Model Inference, ICML 2026, 2026</span> <a href="https://openreview.net/forum?id=A8TRYxTD6S" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">A Study of Accelerating Flow-Based VLA Inference via a Plug-and-Play Episodic Cache</h3><p class="bib-authors">Ryuji Oi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span><sup>†</sup>, K. Matsushima<sup>†</sup>, Yuki Ichikawa, Masato Motomura, Tatsuya Kaneko, and Daichi Fujiki</p><div class="bib-meta"><span>On-Device Intelligence: Foundation Models under Real-World Constraints, NeurIPS 2026, 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">On the Existence of Hidden Subnetworks Within a Randomly Weighted Multi-Head Attention Mechanism</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi, Masato Motomura, and Daiki Chijiwa</p><div class="bib-meta"><span>High-dimensional Learning Dynamics, ICML 2025, 2025</span> <a href="https://openreview.net/forum?id=gB1LZhA8Oy" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Unlocking the Potential of Extremely Low-Bit Sparse Transformers through Adaptive Multi-bit Supermasks and Random Weights</h3><p class="bib-authors">Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Junnosuke Suzuki, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>Tiny Titans: The next wave of On-Device Learning for Foundational Models (TTODLer-FM), ICML 2025, 2025</span> <a href="https://openreview.net/forum?id=q4tUtGya90" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Partially Frozen Random Networks Contain Compact Strong Lottery Tickets</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa<sup>†</sup>, Ángel López García-Arias<sup>†</sup>, Yasuyuki Okoshi, Kazushi Kawamura, Thiem Van Chu, Daichi Fujiki, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><span>Workshop on Machine Learning and Compression, NeurIPS 2024, 2024</span> <a href="https://openreview.net/forum?id=xfE4Dk3X6c" target="_blank" rel="noopener">URL</a></div></article>
+              <article class="bib-entry"><h3 class="bib-title">The Trichromatic Strong Lottery Ticket Hypothesis: Neural Compression With Three Primary Supermasks</h3><p class="bib-authors">Ángel López García-Arias, Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa, Yasuhiro Fujiwara, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><span>Workshop on Machine Learning and Compression, NeurIPS 2024, 2024</span> <a href="https://openreview.net/forum?id=CfI2KfPb4C" target="_blank" rel="noopener">URL</a> <span class="bib-badge">Spotlight</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">Ramanujan Edge-Popup: Finding Strong Lottery Tickets with Ramanujan Graph Properties for Efficient DNN Inference Execution</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Ángel López García-Arias, Kazushi Kawamura, Thiem Van Chu, and Masato Motomura</p><div class="bib-meta"><span>The 25th Workshop on Synthesis And System Integration of Mixed Information Technologies (SASIMI), pp.271-274, 2024</span> <a href="https://tsys.jp/sasimi/2024/program/program_abst.html#R4-3" target="_blank" rel="noopener">URL</a></div></article>
+            </div>
+          </section>
+          <section class="works-group" aria-labelledby="non-refereed-title">
+            <h2 id="non-refereed-title">Domestic Conference and Workshop Presentations</h2>
+            <div id="non-refereed-bib" class="bib-list">
+              <article class="bib-entry"><h3 class="bib-title">アクションのキャッシングと再拡散によるVision-Language-Actionモデル推論の高速化</h3><p class="bib-authors">Ryuji Oi, <span class="bib-me">Hikari Otsuka</span>, Yuki Ichikawa, Tatsuya Kaneko, Masato Motomura, and Daichi Fujiki</p><div class="bib-meta"><span>2026年度 人工知能学会全国大会 (JSAI), 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">拡散言語モデルのレイヤスキップに関する研究</h3><p class="bib-authors">Yuto Karashima, <span class="bib-me">Hikari Otsuka</span>, Tatsuya Kaneko, Masato Motomura, and Daichi Fujiki</p><div class="bib-meta"><span>2026年度 人工知能学会全国大会 (JSAI), 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">タスクを考慮したスパースなパラメータ更新による効率的な継続学習</h3><p class="bib-authors">Takuma Ishibashi, <span class="bib-me">Hikari Otsuka</span>, Junnosuke Suzuki, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><span>パターン認識・メディア理解研究会 (PRMU), 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">低ビットLLMのロスレスモデル圧縮手法の検討</h3><p class="bib-authors">Mao Iwata, Atsushi Hori, Yuta Nagahara, <span class="bib-me">Hikari Otsuka</span>, Takuto Nakamori, Yasuyuki Okoshi, Daichi Fujiki, Tatsuya Kaneko, Kota Ando, and Masato Motomura</p><div class="bib-meta"><span>LSIとシステムのワークショップ, 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">ビットスライス行列乗算におけるパターンベースの部分和再利用と協調設計</h3><p class="bib-authors">Takuto Nakamori, Yuta Nagahara, Yuki Ichikawa, <span class="bib-me">Hikari Otsuka</span>, Tatsuya Kaneko, Thiem Van Chu, Masato Motomura, and Daichi Fujiki</p><div class="bib-meta"><span>第203回HPC・第17回QS合同研究発表会, 2026</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">グラフトランスフォーマーにおける強い宝くじの発見</h3><p class="bib-authors">Hiroaki Ito, Jiale Yan, <span class="bib-me">Hikari Otsuka</span>, Kazushi Kawamura, Masato Motomura, Thiem Van Chu, and Daichi Fujiki</p><div class="bib-meta"><span>第56回 IBISML研究会, 2025</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">強い宝くじ仮説に基づく超軽量物体検出ニューラルネットワーク</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Ángel López García-Arias, Kazushi Kawamura, Thiem Van Chu, Jaehoon Yu, and Masato Motomura</p><div class="bib-meta"><span>PRMU IPSJ-CVIM, 2023</span> <a href="https://www.ieice.org/publications/ken/summary.php?contribution_id=124739&amp;society_cd=ISS&amp;ken_id=IE&amp;year=2023&amp;presen_date=2023-05-19&amp;schedule_id=7865&amp;lang=jp&amp;expandable=3" target="_blank" rel="noopener">URL</a></div></article>
+            </div>
+          </section>
+          <section class="works-group" aria-labelledby="working-title">
+            <h2 id="working-title">Working Papers</h2>
+            <div id="working-bib" class="bib-list">
+              <article class="bib-entry"><h3 class="bib-title">ActionCache: Training-Free Acceleration for Vision-Language-Action Models with Action Caching and Refinement</h3><p class="bib-authors">Ryuji Oi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span><sup>†</sup>, K. Matsushima<sup>†</sup>, Yuki Ichikawa, Masato Motomura, Tatsuya Kaneko, and Daichi Fujiki</p><div class="bib-meta"><span>arXiv, 2026</span></div></article>
+            </div>
+          </section>
+          <!-- END generated:publications -->
+        </div>
       </section>
 
       <section id="misc" role="tabpanel" aria-labelledby="tab-misc" tabindex="0">
@@ -127,10 +248,18 @@
           <dt>Distributed training</dt><dd>Multi-node, multi-GPU training on TSUBAME 3.0 and 4.0 HPC systems</dd>
           <dt>Languages</dt><dd>Japanese (native), English (business proficiency)</dd>
         </dl>
-        <div id="misc-groups"></div>
+        <div id="misc-groups">
+          <!-- BEGIN generated:misc -->
+          <section class="works-group" aria-labelledby="others-title">
+            <h2 id="others-title">Others</h2>
+            <div id="others-bib" class="bib-list">
+              <article class="bib-entry"><h3 class="bib-title">H. Otsuka&#039;s Portfolio (i.e., This Site :D)</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span></p><div class="bib-meta"><span>June 2024</span></div></article>
+            </div>
+          </section>
+          <!-- END generated:misc -->
+        </div>
       </section>
     </main>
-    <footer class="site-footer"><p>Made by me :D</p></footer>
   </div>
 </body>
 </html>

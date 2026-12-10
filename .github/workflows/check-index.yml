@@ -1,0 +1,12 @@
+name: Check generated portfolio
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/build-index.js
+      - name: Verify the committed index is up to date
+        run: git diff --exit-code -- index.html
