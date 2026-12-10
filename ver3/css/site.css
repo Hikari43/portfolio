@@ -1,6 +1,7 @@
 :root {
   --ink: #20211f;
   --muted: #575954;
+  --link: #b54468;
   --line: #d8d9d4;
   --max-width: 1024px;
 }
@@ -17,6 +18,8 @@ html { scroll-behavior: auto; }
   text-decoration: none;
 }
 .tabs a[aria-selected="true"] { color: var(--ink); border-color: currentColor; }
+main a:any-link { color: var(--link); text-decoration-line: none; }
+main a:any-link:is(:hover, :focus-visible) { text-decoration-line: underline; }
 a:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .skip-link { z-index: 11; }
 main { padding: clamp(2rem, 6vw, 4.75rem) 0; }
@@ -24,9 +27,8 @@ main { padding: clamp(2rem, 6vw, 4.75rem) 0; }
 [hidden] { display: none !important; }
 h1 { max-width: 20ch; font-size: clamp(2.7rem, 6.5vw, 4.75rem); line-height: 1.02; letter-spacing: -.055em; margin-bottom: 2rem; }
 h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-height: 1.15; }
-[role="tabpanel"] > h2, .recognition-group > h2 { margin: 2.5rem 0 1rem; }
+[role="tabpanel"] > h2 { margin: 2.5rem 0 1rem; }
 [role="tabpanel"] > h2,
-.recognition-group > h2,
 #bio > section > h2,
 :where(#publications-groups) > .works-group > h2 {
   border-top: 1px solid var(--line);
@@ -74,7 +76,7 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-hei
 .credit-link { white-space: nowrap; }
 .project h3, .works-group > h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); margin-bottom: .5rem; }
 .works-group { gap: .8rem; }
-#recognition-groups .bib-list { gap: 0; }
+#background > .bib-list { gap: 0; }
 .details { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); margin: 0 0 2rem; }
 .details dt, .details dd { padding: .65rem 0; margin: 0; }
 @media (max-width: 720px) {

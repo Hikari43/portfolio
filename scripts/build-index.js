@@ -18,14 +18,21 @@ for (const { id, title, cvTitle, file, panel = 'publications' } of categories) {
   const bib = fs.readFileSync(path.join(root, 'contents/works', file), 'utf8');
   const entries = renderEntries(bib, id, true);
   news.push(...newsItems(bib, id));
-  groups[panel].push(
-    `<section class="${panel === 'recognition' ? 'recognition-group' : 'works-group'}" aria-labelledby="${id}-title">`,
-    `  <h2 id="${id}-title">${escapeHtml(cvTitle || title)}</h2>`,
-    `  <div id="${id}-bib" class="bib-list">`,
-    ...entries.map(entry => '    ' + entry),
-    '  </div>',
-    '</section>',
-  );
+  const lines = [
+    `<h2 id="${id}-title">${escapeHtml(cvTitle || title)}</h2>`,
+    `<div id="${id}-bib" class="bib-list">`,
+    ...entries.map(entry => '  ' + entry),
+    '</div>',
+  ];
+  if (panel === 'recognition') {
+    groups.recognition.push(...lines);
+  } else {
+    groups[panel].push(
+      `<section class="works-group" aria-labelledby="${id}-title">`,
+      ...lines.map(line => '  ' + line),
+      '</section>',
+    );
+  }
 }
 groups.news = news.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).map(item => item.html);
 
