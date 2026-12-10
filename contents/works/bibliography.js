@@ -164,7 +164,7 @@
     return authors.slice(0, -1).join(', ') + ', and ' + last;
   }
 
-  function formatVenue(entry, fileType) {
+  function formatVenue(entry, fileType, cvLayout) {
     const journal = decodeLatex(extractBibField(entry, 'journal'));
     const booktitle = decodeLatex(extractBibField(entry, 'booktitle'));
     const pages = extractBibField(entry, 'pages');
@@ -173,8 +173,15 @@
     const url = extractBibField(entry, 'url');
     const note = decodeLatex(extractBibField(entry, 'note'));
 
+    const parts = [];
     let venueLine = '';
-    if (fileType === 'awards' || fileType === 'others') {
+    if (cvLayout && fileType !== 'others') {
+      const fullName = journal || booktitle || '';
+      const shortName = decodeLatex(extractBibField(entry, 'venueabbr')) || fullName;
+      const label = [shortName, yearMatch && yearMatch[1]].filter(Boolean).join(' ');
+      if (label) parts.push('<strong title="' + escapeHtml(fullName) + '">' + escapeHtml(label) + '</strong>');
+      if (pages) parts.push('<span>pp.' + escapeHtml(pages.replace(/--/g, '-')) + '</span>');
+    } else if (fileType === 'awards' || fileType === 'others') {
       if (monthMatch && yearMatch) venueLine = monthMatch[1].trim() + ' ' + yearMatch[1];
       else if (yearMatch) venueLine = yearMatch[1];
     } else if (fileType === 'grants') {
@@ -185,7 +192,6 @@
       if (yearMatch) venueLine += (venueLine ? ', ' : '') + yearMatch[1];
     }
 
-    const parts = [];
     if (venueLine) parts.push('<span>' + escapeHtml(venueLine) + '</span>');
     if (isUrl(url)) {
       parts.push('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">URL</a>');
@@ -198,7 +204,6 @@
   function formatBibEntry(entry, fileType, cvLayout) {
     const title = decodeLatex(extractBibField(entry, 'title'));
     const author = extractBibField(entry, 'author');
-    const venue = formatVenue(entry, fileType);
     if (cvLayout && (fileType === 'awards' || fileType === 'grants')) {
       const awarded = extractBibField(entry, 'awarded') ||
         [extractBibField(entry, 'month'), extractBibField(entry, 'year')].filter(Boolean).join(' ');
@@ -208,6 +213,7 @@
         '</span><div><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + link + '</p></div></article>';
     }
     const authors = formatAuthors(author, cvLayout);
+    const venue = formatVenue(entry, fileType, cvLayout);
 
     return [
       '<article class="bib-entry">',
