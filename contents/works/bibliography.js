@@ -126,6 +126,10 @@
     return decoded;
   }
 
+  function isPortfolioAuthor(name) {
+    return /\bHikari\s+Otsuka\b/i.test(name) || /大塚\s*光莉/.test(name);
+  }
+
   function escapeHtml(text) {
     return String(text || '')
       .replace(/&/g, '&amp;')
@@ -151,7 +155,7 @@
     const authors = author.split(/\s+and\s+/i).map(function (rawName) {
       const hasAsterisk = rawName.indexOf('*') !== -1;
       const normalized = normalizeAuthorName(rawName).replace(/\*/g, '').trim();
-      const isMe = /\bHikari\b\s+\bOtsuka\b/i.test(normalized) || /\u5927\u585a\s*\u5149\u8389/.test(normalized);
+      const isMe = isPortfolioAuthor(normalized);
       const displayName = isMe ? '<span class="bib-me">Hikari Otsuka</span>' : escapeHtml(normalized);
       const marker = cvLayout ? '<sup>†</sup>' : '*';
       return displayName + (hasAsterisk ? marker : '');
@@ -223,13 +227,13 @@
     ].join('');
   }
 
+  function splitEntries(bibContent) {
+    return bibContent.match(/@\w+\{[^@]+(?=@|\s*$)/gs) || [];
+  }
+
   function renderEntries(bibContent, fileType, cvLayout) {
     const entries = [];
-    const entryRegex = /@\w+\{[^@]+(?=@|\s*$)/gs;
-    let match;
-
-    while ((match = entryRegex.exec(bibContent)) !== null) {
-      const entry = match[0].trim();
+    for (const entry of splitEntries(bibContent)) {
       const yearMatch = entry.match(/year\s*=\s*\{?(\d{4})/i);
       const monthMatch = entry.match(/month\s*=\s*\{?([^,}]+)/i);
       const author = extractBibField(entry, 'author') || '';
@@ -237,7 +241,7 @@
       let authorOrder = 999;
       author.split(/\s+and\s+/i).forEach(function (rawName, index) {
         const normalized = normalizeAuthorName(rawName).replace(/\*/g, '').trim();
-        if (/\bHikari\b\s+\bOtsuka\b/i.test(normalized) || /\u5927\u585a\s*\u5149\u8389/.test(normalized)) {
+        if (isPortfolioAuthor(normalized)) {
           authorOrder = Math.min(authorOrder, index);
         }
       });
@@ -266,7 +270,7 @@
   }
 
   if (typeof module !== 'undefined') {
-    module.exports = { renderEntries, escapeHtml };
+    module.exports = { renderEntries, splitEntries, extractBibField, normalizeAuthorName, isPortfolioAuthor, decodeLatex, escapeHtml, isUrl };
     return;
   }
 

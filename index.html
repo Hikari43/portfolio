@@ -11,7 +11,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/use_all.min.css">
   <link rel="stylesheet" href="ver2/css/style-v2.css">
-  <link rel="stylesheet" href="ver3/css/site.css?v=2">
+  <link rel="stylesheet" href="ver3/css/site.css?v=3">
   <script defer src="ver3/js/tabs.js"></script>
 </head>
 <body data-version="3">
@@ -45,7 +45,23 @@
             </div>
           </div>
         </div>
-        <section class="news"><h2>News</h2><!-- Add dated news items here. --></section>
+        <section class="news" aria-labelledby="news-title">
+          <h2 id="news-title">News</h2>
+          <ul>
+            <!-- BEGIN generated:news -->
+            <li><time datetime="2026-11">[2026/11]</time> Our paper “<strong>Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps</strong>” has been accepted to AAAI 2027.</li>
+            <li><time datetime="2026-10">[2026/10]</time> Our paper “<strong>A 281–486TOPS/W 22nm Weight-Memory-Free Hardwired Projection Fabric for LLM with 87.8% MAC-Operation Reduction</strong>” has been accepted to ISSCC 2027.</li>
+            <li><time datetime="2026-09">[2026/09]</time> Our paper “<strong>A Study of Accelerating Flow-Based VLA Inference via a Plug-and-Play Episodic Cache</strong>” has been accepted to ODI at NeurIPS 2026.</li>
+            <li><time datetime="2026-04">[2026/04]</time> Our paper “<a href="https://doi.org/10.1109/ICIP61757.2026.11630185"><strong>Task-Adaptive Sparse Update for Efficient Continual Learning</strong></a>” has been accepted to ICIP 2026.</li>
+            <li><time datetime="2026-03">[2026/03]</time> Our paper “<a href="https://doi.org/10.1109/IJCNN69854.2026.11729459"><strong>The Trichromatic Strong Lottery Ticket Hypothesis: A Unifying View of Supermask-Based Learning</strong></a>” has been accepted to IJCNN 2026.</li>
+            <li><time datetime="2026-01">[2026/01]</time> Our paper “<a href="https://ieeexplore.ieee.org/document/11368859/"><strong>Memory-Efficient and Trustworthy Neural Networks via Random Seed-Based Design</strong></a>” has been accepted for publication in IEEE Access.</li>
+            <li><time datetime="2026-01">[2026/01]</time> Our paper “<a href="https://openreview.net/forum?id=Azsd2qyK6C"><strong>Towards Quantization-Aware Training for Ultra-Low-Bit Reasoning LLMs</strong></a>” has been accepted to ICLR 2026.</li>
+            <li><time datetime="2026-01">[2026/01]</time> Our paper “<a href="https://doi.org/10.1109/CICC65509.2026.11509530"><strong>22nm Continual Learning Accelerator for Autonomous Systems with 69.2TOPS/W Dynamic-Sparse-Weight-Update and Dual-Mode Vector-Scaled-INT4 Processing</strong></a>” has been accepted to CICC 2026.</li>
+            <li><time datetime="2025-12">[2025/12]</time> Our paper “<a href="https://openreview.net/forum?id=sE69HKykQw"><strong>TicketLLM: Next-Generation Sparse and Low-bit Transformers with Supermask-based Method</strong></a>” has been accepted for publication in TMLR.</li>
+            <li><time datetime="2025-11">[2025/11]</time> Our paper “<a href="https://arxiv.org/abs/2511.04217"><strong>The Strong Lottery Ticket Hypothesis for Multi-Head Attention Mechanisms</strong></a>” has been accepted to AAAI 2026.</li>
+            <!-- END generated:news -->
+          </ul>
+        </section>
 
         <section id="research" aria-labelledby="research-title">
           <h2 id="research-title">Selected Research Projects</h2>
@@ -133,10 +149,9 @@
             </div>
           </li>
         </ol>
-        <h2>Awards &amp; Fellowships</h2>
         <div id="recognition-groups">
           <!-- BEGIN generated:recognition -->
-          <section class="works-group" aria-labelledby="awards-title">
+          <section class="recognition-group" aria-labelledby="awards-title">
             <h2 id="awards-title">Awards</h2>
             <div id="awards-bib" class="bib-list">
               <article class="recognition-entry"><span class="date">June 2025</span><div><h3>JASSO Type I Scholarship Repayment Exemption (Full)</h3><p>Japan Student Services Organization (JASSO)</p></div></article>
@@ -145,7 +160,7 @@
               <article class="recognition-entry"><span class="date">November 2023</span><div><h3>Outstanding Research Plan Presentation Award (Master’s Program)</h3><p>Tokyo Institute of Technology <a href="https://educ.titech.ac.jp/ict/news/2024_01/065392.html" target="_blank" rel="noopener">URL</a></p></div></article>
             </div>
           </section>
-          <section class="works-group" aria-labelledby="grants-title">
+          <section class="recognition-group" aria-labelledby="grants-title">
             <h2 id="grants-title">Fellowships</h2>
             <div id="grants-bib" class="bib-list">
               <article class="recognition-entry"><span class="date">September 2024</span><div><h3>JSPS DC1 Research Fellowship</h3><p>Japan Society for the Promotion of Science (JSPS)</p></div></article>
@@ -177,9 +192,9 @@
               <article class="bib-entry"><h3 class="bib-title">Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Daiki Chijiwa<sup>†</sup>, Daichi Fujiki, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><strong title="Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)">AAAI 2027</strong></div></article>
               <article class="bib-entry"><h3 class="bib-title">A 281–486TOPS/W 22nm Weight-Memory-Free Hardwired Projection Fabric for LLM with 87.8% MAC-Operation Reduction</h3><p class="bib-authors">Mao Iwata<sup>†</sup>, Yuta Nagahara, Atsushi Hori, Y. Inoue, <span class="bib-me">Hikari Otsuka</span>, Y. Yamakawa, Yasuyuki Okoshi, Takuma Ishibashi, Daichi Fujiki, Tatsuya Kaneko, Kota Ando, and Masato Motomura<sup>†</sup></p><div class="bib-meta"><strong title="IEEE International Solid-State Circuits Conference (ISSCC)">ISSCC 2027</strong></div></article>
               <article class="bib-entry"><h3 class="bib-title">Task-Adaptive Sparse Update for Efficient Continual Learning</h3><p class="bib-authors">Takuma Ishibashi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Junnosuke Suzuki, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><strong title="2026 IEEE International Conference on Image Processing (ICIP)">ICIP 2026</strong> <a href="https://doi.org/10.1109/ICIP61757.2026.11630185" target="_blank" rel="noopener">URL</a></div></article>
-              <article class="bib-entry"><h3 class="bib-title">The Trichromatic Strong Lottery Ticket Hypothesis: A Unifying View of Supermask-Based Learning</h3><p class="bib-authors">Ángel López García-Arias, Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa, Yasuhiro Fujiwara, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><strong title="International Joint Conference on Neural Networks (IJCNN)">IJCNN 2026</strong></div></article>
+              <article class="bib-entry"><h3 class="bib-title">The Trichromatic Strong Lottery Ticket Hypothesis: A Unifying View of Supermask-Based Learning</h3><p class="bib-authors">Ángel López García-Arias, Yasuyuki Okoshi, <span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa, Yasuhiro Fujiwara, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><strong title="International Joint Conference on Neural Networks (IJCNN)">IJCNN 2026</strong> <a href="https://doi.org/10.1109/IJCNN69854.2026.11729459" target="_blank" rel="noopener">URL</a></div></article>
               <article class="bib-entry"><h3 class="bib-title">Towards Quantization-Aware Training for Ultra-Low-Bit Reasoning LLMs</h3><p class="bib-authors">Yasuyuki Okoshi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span><sup>†</sup>, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><strong title="The Fourteenth International Conference on Learning Representations (ICLR)">ICLR 2026</strong> <a href="https://openreview.net/forum?id=Azsd2qyK6C" target="_blank" rel="noopener">URL</a></div></article>
-              <article class="bib-entry"><h3 class="bib-title">22nm Continual Learning Accelerator for Autonomous Systems with 69.2TOPS/W Dynamic-Sparse-Weight-Update and Dual-Mode Vector-Scaled-INT4 Processing</h3><p class="bib-authors">Junnosuke Suzuki<sup>†</sup>, Takuma Ishibashi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Kota Ando, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><strong title="IEEE Custom Integrated Circuits Conference (CICC) 2026">CICC 2026</strong> <span class="bib-badge">Best Paper Candidate</span></div></article>
+              <article class="bib-entry"><h3 class="bib-title">22nm Continual Learning Accelerator for Autonomous Systems with 69.2TOPS/W Dynamic-Sparse-Weight-Update and Dual-Mode Vector-Scaled-INT4 Processing</h3><p class="bib-authors">Junnosuke Suzuki<sup>†</sup>, Takuma Ishibashi<sup>†</sup>, <span class="bib-me">Hikari Otsuka</span>, Yasuyuki Okoshi, Kota Ando, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><strong title="IEEE Custom Integrated Circuits Conference (CICC) 2026">CICC 2026</strong> <a href="https://doi.org/10.1109/CICC65509.2026.11509530" target="_blank" rel="noopener">URL</a> <span class="bib-badge">Best Paper Candidate</span></div></article>
               <article class="bib-entry"><h3 class="bib-title">The Strong Lottery Ticket Hypothesis for Multi-Head Attention Mechanisms</h3><p class="bib-authors"><span class="bib-me">Hikari Otsuka</span>, Daiki Chijiwa, Yasuyuki Okoshi, Daichi Fujiki, Susumu Takeuchi, and Masato Motomura</p><div class="bib-meta"><strong title="The Fortieth AAAI Conference on Artificial Intelligence (AAAI)">AAAI 2026</strong> <a href="https://arxiv.org/abs/2511.04217" target="_blank" rel="noopener">URL</a></div></article>
               <article class="bib-entry"><h3 class="bib-title">Exploiting N:M Sparsity in Quantized-Folded ResNets: Signed Multicoat Supermasks and Iterative Pruning-Quantization</h3><p class="bib-authors">Akihiro Shioda, Ángel López García-Arias, <span class="bib-me">Hikari Otsuka</span>, Yuki Ichikawa, Yasuyuki Okoshi, Kazushi Kawamura, Thiem Van Chu, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><strong title="2024 Twelfth International Symposium on Computing and Networking (CANDAR)">CANDAR 2024</strong> <a href="https://ieeexplore.ieee.org/document/10818255" target="_blank" rel="noopener">URL</a></div></article>
               <article class="bib-entry"><h3 class="bib-title">WhiteDwarf: 12.24 TFLOPS/W 40 nm Versatile Neural Inference Engine for Ultra-Compact Execution of CNNs and MLPs Through Triple Unstructured Sparsity Exploitation and Triple Model Compression</h3><p class="bib-authors">Yasuyuki Okoshi, Ángel López García-Arias, Jaehoon Yu, Junnnosuke Suzuki, <span class="bib-me">Hikari Otsuka</span>, Thiem Van Chu, Kazushi Kawamura, Daichi Fujiki, and Masato Motomura</p><div class="bib-meta"><strong title="2024 IEEE Asian Solid-State Circuits Conference (A-SSCC)">A-SSCC 2024</strong> <a href="https://ieeexplore.ieee.org/document/10849314" target="_blank" rel="noopener">URL</a></div></article>
