@@ -1,100 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
-    <title>Hikari Otsuka | Portfolio</title>
-    <meta name="description" content="Hikari Otsuka is a second-year Ph.D. student at Motomura & Fujiki Lab, Institute of Science Tokyo. Research focuses on model compression and the Strong Lottery Ticket Hypothesis.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Hikari Otsuka">
-    <meta property="og:url" content="https://hikari43.github.io/portfolio/">
-    <meta property="og:site_name" content="Hikari Otsuka">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@oh_thinkingtime">
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="css/use_all.min.css">
-    <link rel="stylesheet" href="ver2/css/style-v2.css">
-    <script src="contents/works/categories.js" defer></script>
-    <script src="ver2/js/bibliography-v2.js" defer></script>
-    <script src="ver2/js/site-v2.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#profile">Skip to content</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hikari Otsuka studies efficient deep learning, randomized neural networks and attention mechanisms at Institute of Science Tokyo.">
+  <meta property="og:title" content="Hikari Otsuka | Portfolio">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hikari43.github.io/portfolio/">
+  <title>Hikari Otsuka | Portfolio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/use_all.min.css">
+  <link rel="stylesheet" href="ver2/css/style-v2.css">
+  <link rel="stylesheet" href="ver3/css/site.css">
+  <script defer src="contents/works/categories.js"></script>
+  <script defer src="contents/works/bibliography.js"></script>
+  <script defer src="ver3/js/tabs.js"></script>
+</head>
+<body data-version="3">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="wordmark" href="#bio">Hikari Otsuka</a>
+      <nav aria-label="Portfolio">
+        <div class="tabs" role="tablist" aria-label="Portfolio sections">
+          <a role="tab" id="tab-bio" aria-controls="bio" href="#bio">Bio</a>
+          <a role="tab" id="tab-background" aria-controls="background" href="#background">Background</a>
+          <a role="tab" id="tab-research" aria-controls="research" href="#research">Research</a>
+          <a role="tab" id="tab-publications" aria-controls="publications" href="#publications">Publications</a>
+          <a role="tab" id="tab-misc" aria-controls="misc" href="#misc">Misc</a>
+        </div>
+      </nav>
+    </header>
 
-    <div class="page">
-      <header class="site-header" aria-label="Site navigation">
-        <p class="header-title">Hikari Otsuka's Portfolio</p>
-        <nav class="site-nav">
-          <a class="is-active" href="#profile">Profile</a>
-          <a href="#works">Works</a>
-        </nav>
-      </header>
-
-      <main>
-        <section id="profile" class="section profile-section" data-nav-section aria-labelledby="profile-title">
-          <h1 id="profile-title">Hikari Otsuka</h1>
-          <p class="lead">
-            I am a second-year Ph.D. student (D2) at the
-            <a href="http://www.artic.iir.titech.ac.jp/wp/en/">Motomura &amp; Fujiki Lab (ArtIC)</a>,
-            Institute of Science Tokyo (formerly Tokyo Institute of Technology).
-            My research focuses on the theoretical aspects of model compression,
-            particularly the Strong Lottery Ticket Hypothesis (SLTH).
-          </p>
-        </section>
-
-        <section class="section" aria-labelledby="degrees-title">
-          <h2 id="degrees-title">Degrees</h2>
-          <ol class="fact-list">
-            <li>
-              <time>2025-2028</time>
-              <span>D. Eng. Info. and Comm. Eng., Institute of Science Tokyo (formerly Tokyo Institute of Technology)</span>
-            </li>
-            <li>
-              <time>2023-2025</time>
-              <span>M. Eng. Info. and Comm. Eng., Institute of Science Tokyo (formerly Tokyo Institute of Technology)</span>
-            </li>
-            <li>
-              <time>2019-2023</time>
-              <span>B. Eng. Info. and Comm. Eng., Tokyo Institute of Technology</span>
-            </li>
-          </ol>
-        </section>
-
-        <section class="section" aria-labelledby="contact-title">
-          <h2 id="contact-title">Contact</h2>
-          <div class="contact-list">
-            <div class="contact-row">
-              <span class="contact-label"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i>X</span>
-              <a href="https://x.com/oh_thinkingtime"><strong>@oh_thinkingtime</strong></a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-label"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar</span>
-              <a href="https://scholar.google.co.jp/citations?user=M983erwAAAAJ&amp;hl=ja&amp;oi=sra"><strong>Hikari Otsuka</strong></a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Mail</span>
-              <strong>otsuka.hikari [at] artic.iir.isct.ac.jp</strong>
+    <main id="main-content" tabindex="-1">
+      <section id="bio" role="tabpanel" aria-labelledby="tab-bio" tabindex="0">
+        <div class="bio-grid">
+          <div class="bio-heading">
+            <p class="section-label">Ph.D. student · Institute of Science Tokyo</p>
+            <h1>Hikari Otsuka</h1>
+          </div>
+          <img class="portrait" src="ver3/images/hikari-otsuka.jpg" alt="Hikari Otsuka" width="361" height="481">
+          <div class="bio-copy">
+            <p class="lead">I study how to make neural networks smaller and more efficient, and what theory tells us about the limits of these methods.</p>
+            <p>I am a second-year Ph.D. student in the <a href="http://www.artic.iir.titech.ac.jp/wp/en/">Motomura–Fujiki Lab (ArtIC)</a> at Institute of Science Tokyo. My research spans strong lottery tickets, random feature approximations for attention, and learning algorithms for resource-constrained hardware.</p>
+            <div class="contacts">
+              <a href="mailto:otsuka.hikari@artic.iir.isct.ac.jp"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+              <a href="https://scholar.google.co.jp/citations?user=M983erwAAAAJ"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+              <a href="https://x.com/oh_thinkingtime"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i> X</a>
             </div>
           </div>
-        </section>
+        </div>
+        <section class="news"><h2>News</h2><!-- Add dated news items here. --></section>
+      </section>
 
-        <section id="works" class="section works-section" data-nav-section aria-labelledby="works-title">
-          <p class="section-label">Works</p>
-          <h2 id="works-title">Publications</h2>
+      <section id="background" role="tabpanel" aria-labelledby="tab-background" tabindex="0">
+        <h1>Background</h1>
+        <h2>Education</h2>
+        <ol class="timeline">
+          <li><span class="date">Apr 2025 – Present</span><div><h3>Ph.D. student, Institute of Science Tokyo</h3><p>Department of Information and Communications Engineering. Supervisor: Prof. Motomura (IEEE Fellow).</p></div></li>
+          <li><span class="date">Apr 2023 – Mar 2025</span><div><h3>Master’s, Institute of Science Tokyo</h3><p>Department of Information and Communications Engineering. Ranked first among the department’s master’s students. Supervisor: Prof. Motomura (IEEE Fellow).</p></div></li>
+          <li><span class="date">Apr 2019 – Mar 2023</span><div><h3>Bachelor’s, Tokyo Institute of Technology</h3><p>Department of Information and Communications Engineering. Supervisors: Prof. Motomura (IEEE Fellow) and Prof. Yu.</p></div></li>
+        </ol>
+        <h2>Research Experience</h2>
+        <ol class="timeline">
+          <li><span class="date">Apr 2023 – Present</span><div><h3>Research Assistant, Institute of Science Tokyo</h3><p>Motomura–Fujiki Lab (ArtIC). Leading research in a joint project with NTT R&amp;D.</p></div></li>
+          <li><span class="date">Aug – Sep 2026</span><div><h3>Research Intern, NTT R&amp;D (NTT, Inc.)</h3></div></li>
+          <li><span class="date">Aug – Sep 2023</span><div><h3>Research Intern, NTT R&amp;D (NTT, Inc.)</h3></div></li>
+          <li><span class="date">Apr 2022 – Mar 2023</span><div><h3>Research Assistant, Tokyo Institute of Technology</h3><p>Motomura–Yu Lab (ArtIC).</p></div></li>
+        </ol>
+        <h2>Awards &amp; Fellowships</h2>
+        <div id="recognition-groups"></div>
+      </section>
 
-          <template id="bibliography-group">
-            <section class="works-group">
-              <h3></h3>
-              <div class="bib-list"></div>
-            </section>
-          </template>
-        </section>
-      </main>
+      <section id="research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
+        <h1>Selected Research Projects</h1>
+        <article class="project">
+          <h2>Limits of attention linearization via random features</h2>
+          <p>I proved that, for any unbiased random feature construction for the exponential kernel, the worst-case approximation error grows exponentially with the input norm. This limits how accurately random features can approximate attention without training.</p>
+          <p class="credit">AAAI 2027 · Co-first author</p>
+        </article>
+        <article class="project">
+          <h2>The strong lottery ticket hypothesis</h2>
+          <p>Can a randomly initialized network contain an accurate subnetwork before any weights are trained? I showed that the strong lottery ticket hypothesis extends to Transformer attention under specific assumptions. I also studied partially frozen random networks, which allow further compression for specialized AI accelerators.</p>
+          <p class="credit">AAAI 2026 · First author &nbsp; / &nbsp; TMLR 2025 · Co-first author</p>
+        </article>
+        <article class="project">
+          <h2>Algorithms for hardware-efficient deep learning</h2>
+          <p>I developed a quantization-aware training method that helps reasoning language models retain their capabilities with ultra-low-bit weights. For on-device continual learning, I developed task-adaptive sparse updates that let models learn new tasks without expanding the network.</p>
+          <p class="credit">ICLR 2026 and ICIP 2026 · Co-first author</p>
+        </article>
+      </section>
 
-      <footer class="site-footer">
-        <p>Made by me :D</p>
-      </footer>
-    </div>
-  </body>
+      <section id="publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="0">
+        <h1>Publications</h1>
+        <p class="credit">† Equal contribution</p>
+        <div id="publications-groups"></div>
+        <template id="bibliography-group">
+          <section class="works-group"><h2></h2><div class="bib-list"></div></section>
+        </template>
+      </section>
+
+      <section id="misc" role="tabpanel" aria-labelledby="tab-misc" tabindex="0">
+        <h1>Misc</h1>
+        <h2>Academic Service</h2>
+        <h3>Journal Reviewer</h3>
+        <dl class="details">
+          <dt>Apr 2025 – Present</dt><dd>Transactions on Machine Learning Research (TMLR)</dd>
+          <dt>Mar 2026</dt><dd>IEEE Transactions on Audio, Speech and Language Processing</dd>
+          <dt>Oct 2025</dt><dd>Neural Networks</dd>
+        </dl>
+        <h3>Conference Reviewer</h3>
+        <dl class="details">
+          <dt>2027</dt><dd>International Conference on Learning Representations (ICLR)</dd>
+          <dt>2026, 2027</dt><dd>AAAI Conference on Artificial Intelligence (AAAI)</dd>
+          <dt>2026</dt><dd>Conference on Neural Information Processing Systems (NeurIPS)</dd>
+          <dt>2026</dt><dd>IEEE International Conference on Image Processing (ICIP)</dd>
+        </dl>
+        <h3>Workshop Reviewer</h3>
+        <dl class="details">
+          <dt>2026</dt><dd>AdaptFM: Resource-Adaptive Foundation Model Inference (ICML workshop)</dd>
+        </dl>
+        <h2>Skills</h2>
+        <dl class="details">
+          <dt>Programming</dt><dd>Python, C</dd>
+          <dt>ML frameworks &amp; libraries</dt><dd>PyTorch, Hugging Face Transformers, TRL</dd>
+          <dt>Distributed training</dt><dd>Multi-node, multi-GPU training on TSUBAME 3.0 and 4.0 HPC systems</dd>
+          <dt>Languages</dt><dd>Japanese (native), English (business proficiency)</dd>
+        </dl>
+        <div id="misc-groups"></div>
+      </section>
+    </main>
+    <footer class="site-footer"><p>Made by me :D</p></footer>
+  </div>
+</body>
 </html>

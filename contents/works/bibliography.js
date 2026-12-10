@@ -1,4 +1,5 @@
 (function () {
+  const cvLayout = document.body.dataset.version === '3';
   const monthOrder = [
     'January',
     'February',
@@ -153,7 +154,8 @@
       const normalized = normalizeAuthorName(rawName).replace(/\*/g, '').trim();
       const isMe = /\bHikari\b\s+\bOtsuka\b/i.test(normalized) || /\u5927\u585a\s*\u5149\u8389/.test(normalized);
       const displayName = isMe ? '<span class="bib-me">Hikari Otsuka</span>' : escapeHtml(normalized);
-      return displayName + (hasAsterisk ? '*' : '');
+      const marker = cvLayout ? '<sup>†</sup>' : '*';
+      return displayName + (hasAsterisk ? marker : '');
     });
 
     if (authors.length === 1) return authors[0];
@@ -198,6 +200,14 @@
     const title = decodeLatex(extractBibField(entry, 'title'));
     const author = extractBibField(entry, 'author');
     const venue = formatVenue(entry, fileType);
+    if (cvLayout && (fileType === 'awards' || fileType === 'grants')) {
+      const awarded = extractBibField(entry, 'awarded') ||
+        [extractBibField(entry, 'month'), extractBibField(entry, 'year')].filter(Boolean).join(' ');
+      const url = extractBibField(entry, 'url');
+      const label = isUrl(url) ? '<a href="' + escapeHtml(url) + '">' + escapeHtml(title) + '</a>' : escapeHtml(title);
+      return '<article class="recognition-entry"><span class="date">' + escapeHtml(awarded) +
+        '</span><div><h3>' + label + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + '</p></div></article>';
+    }
     const authors = formatAuthors(author);
 
     return [
