@@ -10,8 +10,9 @@ const original = fs.readFileSync(indexPath, 'utf8');
 const newline = original.includes('\r\n') ? '\r\n' : '\n';
 let html = original;
 
-const groups = { publications: [], recognition: [], misc: [] };
+const groups = { publications: [], recognition: [] };
 for (const { id, title, cvTitle, file, panel = 'publications' } of categories) {
+  if (id === 'others') continue;
   const bib = fs.readFileSync(path.join(root, 'contents/works', file), 'utf8');
   const entries = renderEntries(bib, id, true);
   groups[panel].push(

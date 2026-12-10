@@ -10,4 +10,4 @@ Run the build from the repository root after each update, before previewing or c
 node scripts/build-index.js
 ```
 
-The build uses Node.js and has no package dependencies. It refreshes the three marked regions in `index.html` for publications, awards and fellowships, and other work. Open `index.html` directly to preview the result. Commit the generated HTML with the source changes. GitHub Actions repeats the build on pushes and pull requests and checks for a stale index.
+The build uses Node.js and has no package dependencies. It refreshes the two marked regions in `index.html` for publications and for awards and fellowships. Open `index.html` directly to preview the result. Commit the generated HTML with the source changes. GitHub Actions repeats the build on pushes and pull requests and checks for a stale index.

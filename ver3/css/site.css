@@ -27,7 +27,7 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-hei
 [role="tabpanel"] > h2 { margin: 2.5rem 0 1rem; }
 [role="tabpanel"] > h2,
 #bio > section > h2,
-:where(#publications-groups, #misc-groups) > .works-group > h2 {
+:where(#publications-groups) > .works-group > h2 {
   border-top: 1px solid var(--line);
   padding-top: 1rem;
 }
