@@ -180,7 +180,6 @@
       const shortName = decodeLatex(extractBibField(entry, 'venueabbr')) || fullName;
       const label = [shortName, yearMatch && yearMatch[1]].filter(Boolean).join(' ');
       if (label) parts.push('<strong title="' + escapeHtml(fullName) + '">' + escapeHtml(label) + '</strong>');
-      if (pages) parts.push('<span>pp.' + escapeHtml(pages.replace(/--/g, '-')) + '</span>');
     } else if (fileType === 'awards' || fileType === 'others') {
       if (monthMatch && yearMatch) venueLine = monthMatch[1].trim() + ' ' + yearMatch[1];
       else if (yearMatch) venueLine = yearMatch[1];
