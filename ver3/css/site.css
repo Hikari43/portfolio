@@ -45,7 +45,7 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-hei
 .bio-copy > p:not(.lead) { max-width: 62ch; color: var(--muted); }
 .portrait { grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; border-radius: 6px; }
 .contacts { margin-top: 1.6rem; gap: .5rem 1.25rem; }
-.contacts a { display: inline-flex; align-items: center; gap: .4rem; font-size: .95rem; }
+.contacts > * { display: inline-flex; align-items: center; gap: .4rem; font-size: .95rem; }
 #bio > section { margin-top: 2.5rem; }
 #research { scroll-margin-top: 1rem; }
 .news h2 { margin-bottom: 0; }
