@@ -168,13 +168,16 @@
     return authors.slice(0, -1).join(', ') + ', and ' + last;
   }
 
-  function formatVenue(entry, fileType, cvLayout) {
+  function formatBibLink(url, label) {
+    return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(label) + '</a>';
+  }
+
+  function formatVenue(entry, fileType, cvLayout, url) {
     const journal = decodeLatex(extractBibField(entry, 'journal'));
     const booktitle = decodeLatex(extractBibField(entry, 'booktitle'));
     const pages = extractBibField(entry, 'pages');
     const yearMatch = entry.match(/year\s*=\s*\{?(\d{4}(?:-\d{4})?)/i);
     const monthMatch = entry.match(/month\s*=\s*\{?([^,}]+)/i);
-    const url = extractBibField(entry, 'url');
     const note = decodeLatex(extractBibField(entry, 'note'));
 
     const parts = [];
@@ -196,9 +199,7 @@
     }
 
     if (venueLine) parts.push('<span>' + escapeHtml(venueLine) + '</span>');
-    if (isUrl(url)) {
-      parts.push('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">URL</a>');
-    }
+    if (isUrl(url)) parts.push(formatBibLink(url, 'URL'));
     if (note && note.trim() && fileType !== 'awards' && fileType !== 'others') parts.push(formatBadge(note));
 
     return parts.join(' ');
@@ -207,20 +208,22 @@
   function formatBibEntry(entry, fileType, cvLayout) {
     const title = decodeLatex(extractBibField(entry, 'title'));
     const author = extractBibField(entry, 'author');
+    const url = extractBibField(entry, 'url');
     if (cvLayout && (fileType === 'awards' || fileType === 'grants')) {
       const awarded = extractBibField(entry, 'awarded') ||
         [extractBibField(entry, 'month'), extractBibField(entry, 'year')].filter(Boolean).join(' ');
-      const url = extractBibField(entry, 'url');
-      const link = isUrl(url) ? ' <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">URL</a>' : '';
+      const link = isUrl(url) ? ' ' + formatBibLink(url, 'URL') : '';
       return '<article class="recognition-entry"><span class="date">' + escapeHtml(awarded) +
         '</span><div><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + link + '</p></div></article>';
     }
+    const linkTitle = cvLayout && fileType !== 'others' && title && isUrl(url);
+    const heading = linkTitle ? formatBibLink(url, title) : escapeHtml(title);
     const authors = formatAuthors(author, cvLayout);
-    const venue = formatVenue(entry, fileType, cvLayout);
+    const venue = formatVenue(entry, fileType, cvLayout, linkTitle ? null : url);
 
     return [
       '<article class="bib-entry">',
-      title ? '<h3 class="bib-title">' + escapeHtml(title) + '</h3>' : '',
+      title ? '<h3 class="bib-title">' + heading + '</h3>' : '',
       authors ? '<p class="bib-authors">' + authors + '</p>' : '',
       venue ? '<div class="bib-meta">' + venue + '</div>' : '',
       '</article>',
