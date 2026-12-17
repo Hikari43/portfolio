@@ -28,8 +28,9 @@ function newsItems(bib, category) {
       message = 'I have received the ' + title + '.';
     } else {
       const venue = escapeHtml(field('venueabbr') || field('journal') || field('booktitle'));
-      const acceptance = category === 'journal' ? 'for publication in ' + venue : 'to ' + venue + ' ' + escapeHtml(field('year'));
-      message = 'Our paper “' + title + '” has been accepted ' + acceptance + '.';
+      const preposition = category === 'journal' ? 'for publication in' : 'to';
+      const venueLabel = category === 'journal' ? venue : venue + ' ' + escapeHtml(field('year'));
+      message = `Our paper “${title}” has been accepted ${preposition} <strong>${venueLabel}</strong>.`;
     }
     const stamp = '<time datetime="' + date + '">[' + date.replace('-', '/') + ']</time>';
     items.push({ date, html: '<li>' + stamp + ' ' + message + '</li>' });
