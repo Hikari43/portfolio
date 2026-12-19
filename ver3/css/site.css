@@ -20,10 +20,11 @@ html { scroll-behavior: auto; scroll-padding-top: 6rem; }
 .tabs a[aria-selected="true"] { color: var(--ink); border-color: currentColor; }
 main a:any-link { color: var(--link); text-decoration-line: none; }
 main a:any-link:is(:hover, :focus-visible) { text-decoration-line: underline; }
-a:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .skip-link { z-index: 11; }
 main { padding: clamp(2rem, 6vw, 4.75rem) 0; }
 [role="tabpanel"] { min-height: 50vh; }
+[role="tabpanel"]:focus { outline: none; }
 [hidden] { display: none !important; }
 h1 { max-width: 20ch; font-size: clamp(2.7rem, 6.5vw, 4.75rem); line-height: 1.02; letter-spacing: -.055em; margin-bottom: 2rem; }
 h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-height: 1.15; }
