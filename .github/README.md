@@ -12,4 +12,4 @@ Run the build from the repository root after each update, before previewing or c
 node scripts/build-index.js
 ```
 
-The build uses Node.js and has no package dependencies. It refreshes the marked News, publications and recognition regions in `index.html`. Open `index.html` directly to preview the result. Commit the generated HTML with the source changes. GitHub Actions repeats the build on pushes and pull requests and checks for a stale index.
+The build uses Node.js and has no package dependencies. It refreshes the marked News, publications and recognition regions in `index.html`. It also sets the footer date in Japan time when the generated content changes or Git detects edits to the current site. Clean builds preserve the date. Open `index.html` directly to preview the result. Commit the generated HTML with the source changes. GitHub Actions repeats the build on pushes and pull requests and checks for a stale index.

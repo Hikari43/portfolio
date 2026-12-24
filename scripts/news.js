@@ -32,7 +32,7 @@ function newsItems(bib, category) {
       const venueLabel = category === 'journal' ? venue : venue + ' ' + escapeHtml(field('year'));
       const note = field('note');
       const distinction = note ? ` (${escapeHtml(note)})` : '';
-      message = `Our paper “${title}” has been accepted ${preposition} <strong>${venueLabel}</strong>${distinction}.`;
+      message = `Our paper “${title}” has been accepted ${preposition} <strong>${venueLabel}${distinction}</strong>.`;
     }
     const stamp = '<time datetime="' + date + '">[' + date.replace('-', '/') + ']</time>';
     items.push({ date, html: '<li>' + stamp + ' ' + message + '</li>' });

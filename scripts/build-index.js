@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
 const categories = require('../contents/works/categories.js');
 const { renderEntries, escapeHtml } = require('../contents/works/bibliography.js');
@@ -47,6 +48,17 @@ for (const [panel, lines] of Object.entries(groups)) {
   const indent = html.slice(html.lastIndexOf('\n', start) + 1, start);
   html = html.slice(0, start + begin.length) + newline +
     lines.map(line => indent + line).join(newline) + newline + indent + html.slice(stop);
+}
+
+// Keep the committed date on clean builds, including GitHub Actions.
+const siteFiles = ['index.html', 'ver3', 'ver2/css/style-v2.css', 'css', 'webfonts'];
+if (html !== original || spawnSync('git', ['diff', '--quiet', 'HEAD', '--', ...siteFiles], { cwd: root }).status === 1) {
+  const now = new Date();
+  const timeZone = 'Asia/Tokyo';
+  const date = now.toLocaleDateString('en-CA', { timeZone });
+  const label = now.toLocaleDateString('en-US', { timeZone, dateStyle: 'medium' });
+  html = html.replace(/<time id="last-updated"[^>]*>[^<]*<\/time>/,
+    `<time id="last-updated" datetime="${date}">${label}</time>`);
 }
 
 if (html !== original) {

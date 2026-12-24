@@ -8,9 +8,21 @@
   --max-width: 1024px;
 }
 html { scroll-behavior: auto; scroll-padding-top: 6rem; }
-.page { width: min(calc(100% - 3rem), var(--max-width)); }
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  width: min(calc(100% - 3rem), var(--max-width));
+}
 .wordmark { font-size: 1.25rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
 .site-header { padding: 1.5rem 0 1rem; border-bottom-color: var(--line); }
+.site-footer {
+  margin-top: auto;
+  padding: 1rem 0 1.5rem;
+  border-top-color: var(--line);
+  font-size: .8125rem;
+  text-align: right;
+}
 .tabs, .contacts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .tabs a {
   padding: .4rem 0;
@@ -24,7 +36,7 @@ main a:any-link { color: var(--link); text-decoration-line: none; }
 main a:any-link:is(:hover, :focus-visible) { text-decoration-line: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .skip-link { z-index: 11; }
-main { padding: clamp(2rem, 6vw, 4.75rem) 0; }
+main { padding: clamp(2rem, 6vw, 4.75rem) 0 2rem; }
 [role="tabpanel"] { min-height: 50vh; }
 [role="tabpanel"]:focus { outline: none; }
 [hidden] { display: none !important; }
