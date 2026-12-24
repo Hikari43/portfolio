@@ -2,6 +2,8 @@
   --ink: #20211f;
   --muted: #575954;
   --link: #b54468;
+  --badge-bg: #fff1bd;
+  --badge-text: #854d0e;
   --line: #d8d9d4;
   --max-width: 1024px;
 }
@@ -78,6 +80,15 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-hei
 .credit-role { white-space: nowrap; }
 .project h3, .works-group > h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); margin-bottom: .5rem; }
 .works-group { gap: .8rem; }
+.bib-badge {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
 #background > .bib-list { gap: 0; }
 .details { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); margin: 0 0 2rem; }
 .details dt, .details dd { padding: .65rem 0; margin: 0; }
