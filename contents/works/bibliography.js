@@ -228,7 +228,7 @@
     return [
       '<article class="bib-entry">',
       displayTitle ? '<h3 class="bib-title">' + heading + '</h3>' : '',
-      englishTitle && title ? '<p class="bib-original-title" lang="ja">' + escapeHtml(title) + '</p>' : '',
+      englishTitle && title ? '<p class="bib-original-title">Japanese Title: <span lang="ja">' + escapeHtml(title) + '</span></p>' : '',
       authors ? '<p class="bib-authors">' + authors + '</p>' : '',
       venue ? '<div class="bib-meta">' + venue + '</div>' : '',
       '</article>',
