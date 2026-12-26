@@ -187,6 +187,8 @@
       const shortName = decodeLatex(extractBibField(entry, 'venueabbr')) || fullName;
       const label = [shortName, yearMatch && yearMatch[1]].filter(Boolean).join(' ');
       if (label) parts.push('<strong title="' + escapeHtml(fullName) + '">' + escapeHtml(label) + '</strong>');
+      const language = decodeLatex(extractBibField(entry, 'presentationlanguage'));
+      if (language) parts.push('<em>(Presented in ' + escapeHtml(language) + ')</em>');
     } else if (fileType === 'awards' || fileType === 'others') {
       if (monthMatch && yearMatch) venueLine = monthMatch[1].trim() + ' ' + yearMatch[1];
       else if (yearMatch) venueLine = yearMatch[1];
@@ -216,14 +218,17 @@
       return '<article class="recognition-entry"><span class="date">' + escapeHtml(awarded) +
         '</span><div><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(extractBibField(entry, 'organization')) + link + '</p></div></article>';
     }
-    const linkTitle = cvLayout && fileType !== 'others' && title && isUrl(url);
-    const heading = linkTitle ? formatBibLink(url, title) : escapeHtml(title);
+    const englishTitle = cvLayout && fileType === 'non-refereed' && decodeLatex(extractBibField(entry, 'titleen'));
+    const displayTitle = englishTitle || title;
+    const linkTitle = cvLayout && fileType !== 'others' && displayTitle && isUrl(url);
+    const heading = linkTitle ? formatBibLink(url, displayTitle) : escapeHtml(displayTitle);
     const authors = formatAuthors(author, cvLayout);
     const venue = formatVenue(entry, fileType, cvLayout, linkTitle ? null : url);
 
     return [
       '<article class="bib-entry">',
-      title ? '<h3 class="bib-title">' + heading + '</h3>' : '',
+      displayTitle ? '<h3 class="bib-title">' + heading + '</h3>' : '',
+      englishTitle && title ? '<p class="bib-original-title" lang="ja">' + escapeHtml(title) + '</p>' : '',
       authors ? '<p class="bib-authors">' + authors + '</p>' : '',
       venue ? '<div class="bib-meta">' + venue + '</div>' : '',
       '</article>',

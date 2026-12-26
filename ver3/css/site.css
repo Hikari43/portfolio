@@ -92,6 +92,12 @@ h2 { font-size: clamp(1.65rem, 3.7vw, 2.5rem); letter-spacing: -.035em; line-hei
 .credit-role { white-space: nowrap; }
 .project h3, .works-group > h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); margin-bottom: .5rem; }
 .works-group { gap: .8rem; }
+.bib-original-title {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
 .bib-badge {
   background: var(--badge-bg);
   color: var(--badge-text);
